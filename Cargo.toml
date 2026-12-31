@@ -1,0 +1,21 @@
+[package]
+name = "nmea-mwv"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT OR Apache-2.0"
+description = "Lift NMEA 0183 MWV wind sentences into ground facts with source identity."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/nmea-mwv"
+homepage = "https://github.com/SuperInstance/nmea-mwv"
+keywords = ['nmea', 'facts', 'parser']
+categories = ['parser-implementations']
+
+[lib]
+name = "nmea_mwv"
+path = "src/lib.rs"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
