@@ -30,6 +30,10 @@
 - Status `V` emits `mwv_status` and no wind speed.
 - Unknown sentence ids, including `GGA`, `DPT`, `DBT`, `RMC`, `VTG`, `HDT`, and `GLL`, are `UnknownSentence`.
 
+## Does not prove
+
+A good checksum does not prove that the anemometer is correct or that the talker is the intended device. A lifted wind angle is not a heading, and a speed in `K` is not a knot speed.
+
 ## Out of scope
 
 Serial I/O, framing, GGA, DPT, DBT, RMC, VTG, HDT, GLL, AIS, Quilt storage, query answering, unit conversion among `K`, `M`, and `N`, and endpoint generation. Those jobs belong to the caller or to `nmea-lift`, `nmea-course`, and `nmea-lines`.
