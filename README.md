@@ -1,5 +1,7 @@
 # nmea-mwv
 
+[Source](https://github.com/SuperInstance/nmea-mwv) · [API docs](https://docs.rs/nmea-mwv) · [crates.io](https://crates.io/crates/nmea-mwv)
+
 `nmea-mwv` turns NMEA 0183 MWV wind sentences into ground facts. A fact is a predicate, integer or atom arguments, a source id, and the original sentence. The crate checks the checksum before it emits anything. A rejected sentence produces no facts.
 
 This is a lifter. It does not open a serial port, answer queries, or store facts in a database. `nmea-lift` stays the crate for GGA, DPT, DBT, and RMC. `nmea-course` stays the crate for VTG, HDT, and GLL.
@@ -102,6 +104,15 @@ The battle tests lift one good MWV, one MWV status `V`, reject a bad checksum, r
 3. Treat units as integers. Do not convert `wind_angle_e1deg` or `wind_speed_e3` through floating point if a later check needs the same integer.
 4. Pass `facts_as_lines` to a query engine only after you have dropped rejected lines.
 5. Read [docs/guide.md](docs/guide.md) for the field layout and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`nmea-lines`](https://crates.io/crates/nmea-lines): frames bytes into sentences first
+- [`nmea-lift`](https://crates.io/crates/nmea-lift): lifts GGA, DPT, DBT and RMC
+- [`nmea-course`](https://crates.io/crates/nmea-course): lifts VTG, HDT and GLL
+- [`nmea-void`](https://crates.io/crates/nmea-void): names an MWV status `V` as VOID
+- [`nmea-quantity`](https://crates.io/crates/nmea-quantity): gives a lifted integer its scale and unit
+- [`closed-kb`](https://crates.io/crates/closed-kb): answers questions over the facts
 
 ## License
 
